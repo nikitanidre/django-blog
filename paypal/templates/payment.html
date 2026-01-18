@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body style="background:#8bc56a; text-align:center;">
+
+<div style="background:white;width:300px;margin:150px auto;padding:30px;">
+    <h2>Pay ₹{{ amount }}</h2>
+    <button id="pay-btn">Pay with Razorpay</button>
+</div>
+
+<script>
+var options = {
+    "key": "{{ razorpay_key }}",
+    "amount": "{{ amount }}00",
+    "currency": "INR",
+    "name": "PayalPayment",
+    "description": "Subscription Payment",
+    "order_id": "{{ order_id }}",
+    "handler": function () {
+        window.location.href = "{% url 'payment_success' %}";
+    }
+};
+
+var rzp = new Razorpay(options);
+document.getElementById("pay-btn").onclick = function(e){
+    rzp.open();
+    e.preventDefault();
+}
+</script>
+
+</body>
+</html>
